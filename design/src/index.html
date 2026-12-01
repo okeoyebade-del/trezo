@@ -1,0 +1,234 @@
+<title>Trezo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: white page, one centred column of 1360px; tall textured cards carry the product */
+:root{--ink:#0b0b0c;--mid:#66666c;--soft:#8c8c92;--line:#ececee;--orange:#ff5c00;--green:#0a8a43;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 var(--sans);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;letter-spacing:-.011em;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1440px;margin:0 auto;padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+
+.banner{background:linear-gradient(90deg,#ff6a14,#f95500 45%,#ff6d1a);color:#fff;text-align:center;font-weight:500;font-size:14.5px;min-height:39px;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 16px}
+.banner b{font-weight:500;font-size:11.5px;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.28);padding:1px 8px;border-radius:20px}
+.banner svg{transition:transform .35s var(--ease)}.banner:hover svg{transform:translateX(4px)}
+
+.hero{position:relative;isolation:isolate;padding-bottom:41px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/hero.jpg) center bottom/100% 100% no-repeat}
+nav.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:92px}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:22px;letter-spacing:-.045em}
+.logo svg{width:33px;height:33px}
+.links{display:flex;gap:33px;font-size:14.5px;font-weight:500}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;transition:color .2s}.links a:hover{color:var(--orange)}
+.links svg{font-size:13px;color:#9a9aa0}
+.right{display:flex;justify-content:flex-end;align-items:center;gap:21px;font-size:14.5px;font-weight:500}
+.right>a:first-child{min-height:44px;display:inline-flex;align-items:center}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:500;color:#fff;border:0;cursor:pointer;border-radius:99px;min-height:50px;padding:0 25px;font-size:15px;background:linear-gradient(180deg,#34353a 0%,#17181b 42%,#0b0b0d 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06),0 0 0 1px #0b0b0d,0 8px 18px -6px rgba(0,0,0,.35);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 1px #0b0b0d,0 14px 26px -8px rgba(0,0,0,.45)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn svg{font-size:15px;transition:transform .35s var(--ease)}.btn:hover svg{transform:translateX(3px)}
+.btn.sm{min-height:38px;padding:0 17px;font-size:14.5px;gap:7px}
+.btn.lite{background:#fff;color:var(--ink);box-shadow:0 0 0 1px #e3e3e6,0 6px 14px -8px rgba(0,0,0,.2)}
+.ghost{font-weight:600;font-size:15px;min-height:50px;display:inline-flex;align-items:center;padding:0 32px;transition:color .2s}.ghost:hover{color:var(--orange)}
+
+.lead{text-align:center;padding-top:59px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:#4b4b50;background:#fff;border:1px solid #f0f0f1;border-radius:99px;padding:6px 16px 6px 14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 rgba(255,92,0,.5);animation:ping 2.4s infinite}
+@keyframes ping{70%,100%{box-shadow:0 0 0 7px rgba(255,92,0,0)}}
+h1{font-weight:400;font-size:clamp(36px,4.65vw,67px);line-height:1.135;letter-spacing:-.048em;margin:11px 0 0}
+h1 span.w{display:inline-block;white-space:pre}
+.lead p{color:var(--mid);font-size:16.5px;line-height:25px;max-width:600px;margin:26px auto 0;letter-spacing:-.008em;text-wrap:balance}
+.cta{display:flex;justify-content:center;flex-wrap:wrap;margin-top:31px}
+
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:53px}
+.card{position:relative;height:360px;border-radius:26px;overflow:hidden;background:#eee center/cover no-repeat;transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.card>.in{position:absolute;transition:transform .6s var(--ease)}
+.c1{background-image:url(assets/c1.jpg)}.c2{background-image:url(assets/c2.jpg)}.c3{background-image:url(assets/c3.jpg)}.c4{background-image:url(assets/c4.jpg)}
+.panel{background:#fff;border-radius:20px;box-shadow:0 18px 40px -18px rgba(60,10,0,.35)}
+.ghosts{position:absolute;left:14px;right:14px;top:100%;height:27px;margin-top:-2px;border-radius:0 0 18px 18px;background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.4);border-top:0}
+.ghosts.two{left:31px;right:31px;height:35px;background:rgba(255,255,255,.16)}
+.p1{left:27px;right:28px;top:76px;padding:13px 14px 14px}
+.who{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.av{width:33px;height:33px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:600;font-size:13px}
+.who div{flex:1;min-width:0;line-height:1.2}.who b{display:block;font-weight:500;font-size:14px;letter-spacing:-.03em;white-space:nowrap}.who small{color:#77777d;font-size:12px}
+.who em{font-style:normal;font-size:15.5px;letter-spacing:-.035em;font-weight:500;white-space:nowrap}
+.who em s{text-decoration:none;color:#9b9ba0}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:13px;height:32px;border-radius:99px;background:linear-gradient(#e9e7e4,#f3f2f0);box-shadow:inset 0 1px 3px rgba(0,0,0,.14)}
+.seg button{position:relative;z-index:1;border:0;background:none;font-size:12.5px;color:#77777c;cursor:pointer;transition:color .4s;padding:0}.seg button[aria-pressed=true]{color:#fff;font-weight:500}
+.seg u{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:99px;background:linear-gradient(#3b3c41,#111214);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 5px rgba(0,0,0,.3);transition:transform .6s var(--ease)}
+.slot{display:flex;align-items:center;gap:9px;height:40px;margin-top:11px;border-radius:11px;padding:0 11px;background:linear-gradient(#ebe9e5,#f3f2ef);box-shadow:inset 0 1px 3px rgba(0,0,0,.12);font-size:13px}
+.slot span{flex:1;letter-spacing:.01em;font-weight:500}.slot small{color:#77777c;font-size:12px}
+.slot svg{width:20px;height:20px}
+.ok{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:12px;font-weight:500;letter-spacing:-.02em;min-height:18px}
+.p2{left:36px;right:36px;top:31px;bottom:31px;padding:14px 14px 0;overflow:hidden;text-align:center}
+.p2 label{display:block;font-size:11.5px;letter-spacing:.06em;color:#5f5f64}
+.big{font-size:33px;font-weight:400;letter-spacing:-.055em;line-height:1.15;font-variant-numeric:tabular-nums}.big s{text-decoration:none;color:#b9b9bd}
+.acts{display:flex;justify-content:center;gap:19px;margin-top:13px;font-size:11.5px;font-weight:500;letter-spacing:-.02em}
+.acts span{display:grid;justify-items:center;gap:6px}.acts i{width:36px;height:36px;border-radius:50%;background:#fff0e9;color:var(--orange);display:grid;place-items:center;font-size:16px;box-shadow:0 2px 4px rgba(255,92,0,.08)}
+.feed{border-top:1px solid #ececee;margin-top:15px;position:absolute!important;left:14px;right:14px;top:152px;bottom:0;height:auto;position:relative;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
+.feed .r{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;text-align:left;height:44px;transition:transform .8s var(--ease),opacity .6s}
+.feed .r i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;flex:none}
+.feed .r div{flex:1;line-height:1.25;font-size:13px;font-weight:500;letter-spacing:-.025em}.feed .r small{display:block;font-weight:400;color:#77777d;font-size:11.5px}
+.feed .r em{font-style:normal;font-size:13px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ringbig{left:50%;top:34px;width:178px;height:178px;margin-left:-89px}
+.p3{left:12px;right:12px;bottom:12px;padding:14px 14px 13px;background:rgba(255,255,255,.76);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-radius:18px;border:1px solid rgba(255,255,255,.55)}
+.p3 p{margin:0;font-size:15.5px;line-height:20.5px;letter-spacing:-.03em;font-weight:500}
+.p3 span{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:12px;color:#4d4d52}
+.p3 span svg{width:21px;height:21px;background:#111;border-radius:50%;padding:4px}
+.p4{left:34px;right:33px;top:58px;bottom:-30px;border-radius:17px;background:url(assets/card.jpg) center/cover;padding:26px 24px;box-shadow:0 20px 40px -18px rgba(90,40,10,.4)}
+.p4 .row{display:flex;justify-content:space-between;align-items:center}
+.p4 .row>svg{font-size:30px}.p4 .row>svg:first-child{stroke-width:2.4;transform:rotate(0)}
+.chip{width:31px;height:38px;border-radius:7px;margin-top:25px;background:linear-gradient(135deg,#f3f3f3,#c9c9c9 45%,#f5f5f5 60%,#bdbdbd);border:1px solid #a9a9a9;position:relative;overflow:hidden}
+.chip::before,.chip::after{content:"";position:absolute;background:#a5a5a5}.chip::before{left:0;right:0;top:50%;height:1px}.chip::after{top:0;bottom:0;left:50%;width:1px}
+.chip i{position:absolute;inset:11px 8px;border:1px solid #a5a5a5;border-radius:4px;background:#ddd;z-index:1}
+.p4 .ft{position:absolute;left:24px;right:15px;bottom:78px;display:flex;justify-content:space-between;align-items:flex-end;font-size:14.5px;font-weight:500;letter-spacing:-.02em;line-height:1.35}.p4 .ft small{display:block;font-weight:400;font-size:12px;color:#5f5f63;letter-spacing:-.01em}
+.p4 .ft svg{width:25px;height:25px}
+
+.built{text-align:center;padding:56px 0 64px;color:#4b4b50;overflow:hidden}
+.built p{margin:0;font-size:16px;letter-spacing:-.015em}
+.mq{margin-top:35px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.mq>div{display:flex;width:max-content;animation:mq 38s linear infinite}.mq:hover>div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq span{display:flex;align-items:center;gap:9px;margin-right:72px;font-size:18px;letter-spacing:-.03em;color:#85858b;white-space:nowrap}
+.mq i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#8b8680;font-size:18px;background:linear-gradient(#fbfaf9,#efedea);border:3px solid #dedad5;box-shadow:inset 0 0 0 1px #fff}
+
+section.s{padding:56px 0}
+h2{font-weight:400;font-size:clamp(34px,3.75vw,54px);line-height:1.1;letter-spacing:-.05em;margin:14px 0 0;text-wrap:balance}
+.head{text-align:center;max-width:780px;margin:0 auto 48px}.head p{color:var(--mid);font-size:16.5px;line-height:25px;margin:18px auto 0;max-width:600px;text-wrap:balance}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.step{background:#f6f5f4;border-radius:26px;padding:12px;display:flex;flex-direction:column}
+.step .art{height:290px;border-radius:18px;background:center/cover;position:relative;overflow:hidden}
+.step h3{font-weight:500;font-size:21px;letter-spacing:-.04em;margin:22px 14px 6px}.step p{margin:0 14px 18px;color:var(--mid);font-size:15.5px;line-height:23px}
+.mini{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(296px,86%);background:#fff;border-radius:18px;padding:16px;box-shadow:0 22px 44px -20px rgba(60,10,0,.45);font-size:13.5px}
+.mini .l{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f0f0f1}.mini .l span{color:#77777d}.mini .l b{font-weight:500}
+.mini .go{display:flex;justify-content:center;align-items:center;gap:8px;height:40px;border-radius:99px;margin-top:13px;color:#fff;font-weight:500;background:linear-gradient(#3b3c41,#111214);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.mini .p{display:flex;align-items:center;gap:10px;padding:7px 0}.mini .p span{flex:1;font-weight:500}.mini .p em{font-style:normal;font-size:12.5px;color:#77777d;display:flex;gap:5px;align-items:center}.mini .p em.y{color:#c14400;font-weight:500}
+.stage{border-radius:32px;background:url(assets/cta.jpg) center/cover;padding:clamp(14px,4vw,58px) clamp(12px,4vw,58px) 0;overflow:hidden}
+.stage a{display:block;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 40px 90px -30px rgba(60,10,0,.6);transition:transform .8s var(--ease)}.stage a:hover{transform:translateY(-8px)}
+.stage img{display:block;width:100%;height:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.box{border-radius:26px;padding:38px;min-height:352px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;background:#f6f5f4}
+.box.dark{background:radial-gradient(120% 120% at 10% 0,#2d2e33,#0e0f11 60%);color:#fff}
+.box h3{font-weight:400;font-size:33px;letter-spacing:-.048em;line-height:1.12;margin:0}.box p{margin:12px 0 0;color:var(--mid);max-width:430px}.box.dark p{color:#b8b8bd}
+.duo{display:grid;gap:10px}.duo div{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:16px;padding:13px 16px;font-weight:500;font-size:15px;letter-spacing:-.02em}.duo svg{width:36px;height:36px}.duo small{display:block;font-weight:400;color:#77777d;font-size:13px}
+.hash{font:400 13px/1.7 var(--mono);color:#55555a;background:#fff;border-radius:16px;padding:16px 18px;overflow-wrap:anywhere;letter-spacing:0}.hash a{display:inline-flex;gap:6px;align-items:center;font:500 14px var(--sans);color:#c14400;margin-top:8px;min-height:32px}
+.faq{max-width:860px;margin:0 auto}
+details{border-bottom:1px solid var(--line)}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:18px;font-weight:500;letter-spacing:-.03em}summary::-webkit-details-marker{display:none}summary svg{font-size:19px;color:#9a9aa0;transition:rotate .4s var(--ease)}details[open] summary svg{rotate:45deg}details p{margin:0 0 24px;color:var(--mid);max-width:680px}
+.final{border-radius:32px;background:url(assets/cta.jpg) center/cover;color:var(--ink);text-align:center;padding:clamp(60px,8vw,112px) 24px}.final h2{margin:0}.final p{margin:16px auto 30px;font-size:17px;max-width:470px;color:#2b1608;text-wrap:balance}
+footer{padding:64px 0 0;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:minmax(240px,1.9fr) repeat(4,minmax(120px,1fr));gap:38px 24px}
+.fgrid p{color:var(--mid);font-size:15px;max-width:290px;margin:16px 0 0}
+.fgrid h4{margin:0 0 10px;font-size:14px;font-weight:500;color:#8c8c92}.fgrid ul{list-style:none;margin:0;padding:0}.fgrid li a{display:inline-flex;align-items:center;min-height:36px;font-size:15px;letter-spacing:-.02em;transition:color .2s}.fgrid li a:hover{color:var(--orange)}
+.fbot{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:56px;padding:22px 0;color:var(--mid);font-size:14px}
+.fbot span.t{display:inline-flex;align-items:center;gap:8px}.fbot span.t i{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.word{font-weight:500;font-size:clamp(130px,43vw,690px);line-height:.74;letter-spacing:-.075em;text-align:center;margin:14px 0 -.06em;transform:translateX(-2.6%);background:url(assets/cta.jpg) center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;padding-bottom:.06em}
+
+@media (max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{height:370px}.links{display:none}nav.top{grid-template-columns:1fr auto}.steps,.two{grid-template-columns:1fr}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}.hero::before{background-size:auto 100%}}
+@media (max-width:620px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.cards{grid-template-columns:1fr}.lead{padding-top:28px}.right>a:first-child{display:none}.box{padding:26px}.ghost{padding:0 22px}section.s{padding:48px 0}.banner{font-size:13px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<a class="banner" href="#paid"><b>New</b> Introducing shared treasuries, a safer way to move money {{i:arrow-right}}</a>
+<div class="hero">
+ <div class="wrap">
+  <nav class="top" aria-label="Main">
+   <a class="logo" href="#top" id="top">{{mark}}Trezo</a>
+   <div class="links"><a href="#how">How it works</a><a href="#product">Product</a><a href="#paid">Security</a><a href="#faq">Questions</a></div>
+   <div class="right"><a href="app.html">Login</a><a class="btn sm" href="app.html">Get Started {{i:arrow-right}}</a></div>
+  </nav>
+  <div class="lead">
+   <span class="pill"><i></i>Shared treasury on Stellar</span>
+   <h1 id="h1" aria-label="The shared treasury no one can move alone">The shared treasury<br>no one can move alone</h1>
+   <p>Propose payments, collect approvals, and pay on Stellar only when enough of your signers have signed.</p>
+   <div class="cta"><a class="btn" href="app.html">Get Started {{i:arrow-right}}</a><a class="ghost" href="#how">See how it works</a></div>
+  </div>
+  <div class="cards" id="cards">
+   <article class="card c1"><div class="in p1 panel"><div class="ghosts two"></div><div class="ghosts"></div>
+     <div class="who"><span class="av" style="background:linear-gradient(140deg,#5b7bd5,#1f2a56)">A</span><div><b>Server hosting</b><small>Proposal 0007</small></div><em><s>120</s>.00 XLM</em></div>
+     <div class="seg" role="group" aria-label="Payment step"><u></u><button aria-pressed="true">Approve</button><button aria-pressed="false">Sign</button><button aria-pressed="false">Paid</button></div>
+     <div class="slot"><svg viewBox="0 0 40 40" id="r1" aria-hidden="true"></svg><span id="s1">1 of 2 approvals</span><small id="s2">24h left</small></div>
+     <div class="ok" id="ok"></div></div></article>
+   <article class="card c2"><div class="in p2 panel"><label>BALANCE</label><div class="big"><span id="bal">9,984</span><s>.34</s></div>
+     <div class="acts"><span><i>{{i:arrow-up-right}}</i>Propose</span><span><i>{{i:pen-line}}</i>Sign</span><span><i>{{i:info}}</i>Details</span></div><div class="feed" id="feed"></div></div></article>
+   <article class="card c3"><svg class="in ringbig" viewBox="0 0 40 40" id="r3" aria-hidden="true"></svg><div class="in p3"><p>No one moves the money alone. Not the founder, not the treasurer, and not Trezo.</p><span>{{markw}}2 of 3 signers, every payment</span></div></article>
+   <article class="card c4"><div class="in p4"><div class="row">{{i:nfc}}{{i:lock-keyhole}}</div><div class="chip"><i></i></div><div class="ft"><div>•••• QEAM<small>Main treasury · 2 of 3</small></div>{{mark}}</div></div></article>
+  </div>
+ </div>
+</div>
+
+<div class="built"><p>Built on open Stellar tools</p><div class="mq" aria-hidden="true"><div id="mq"></div></div></div>
+
+<section class="s" id="how"><div class="wrap"><div class="head"><span class="pill"><i></i>How it works</span><h2>From request to payment in three clear steps</h2></div>
+ <div class="steps">
+  <article class="step"><div class="art" style="background-image:url(assets/c4.jpg)"><div class="mini"><div class="l"><span>Pay</span><b>120.00 XLM</b></div><div class="l"><span>To</span><b>GCMO…8ADC</b></div><div class="l" style="border:0"><span>For</span><b>Server hosting</b></div><div class="go">Create proposal</div></div></div><h3>Propose</h3><p>Say who, how much and why. Trezo checks the address, balance and asset before anyone is asked to agree.</p></article>
+  <article class="step"><div class="art" style="background-image:url(assets/c1.jpg)"><div class="mini"><div class="p"><i class="av" style="background:#e8590c;font-style:normal">A</i><span>Ada</span><em class="y">{{i:check}}Approved</em></div><div class="p"><i class="av" style="background:#7048a8;font-style:normal">B</i><span>Ben</span><em class="y">{{i:check}}Approved</em></div><div class="p"><i class="av" style="background:#8b8b90;font-style:normal">C</i><span>Chi</span><em>Waiting</em></div></div></div><h3>Agree</h3><p>Signers approve or reject. Everyone sees who decided and how many are still needed.</p></article>
+  <article class="step"><div class="art" style="background-image:url(assets/c2.jpg)"><div class="mini" style="text-align:center"><svg viewBox="0 0 40 40" id="r4" style="width:96px;height:96px;margin:4px auto 10px;display:block" aria-hidden="true"></svg><b style="font-weight:500;font-size:15px">2 of 2 signatures</b><div class="go">{{i:wallet}}Sign in Freighter</div></div></div><h3>Sign</h3><p>Each signer signs in their own wallet. Stellar refuses the payment until there are enough.</p></article>
+ </div></div></section>
+
+<section class="s" id="product"><div class="wrap"><div class="head"><span class="pill"><i></i>Product</span><h2>Every payment, on one calm board</h2><p>See what needs you, what is being signed, and what Stellar has confirmed.</p></div>
+ <div class="stage"><a href="app.html" aria-label="Open the dashboard"><img src="assets/app.jpg" alt="The Trezo dashboard: balance, payments and a board of proposals by stage" width="2880" height="1500"></a></div></div></section>
+
+<section class="s" id="paid"><div class="wrap"><div class="head"><span class="pill"><i></i>Security</span><h2>Approved is not paid</h2><p>Trezo records decisions. Stellar moves money. You always see which one happened.</p></div>
+ <div class="two"><article class="box dark"><div><h3>Two marks, never mixed up</h3><p>Orange means your signers agreed. Green appears only after the Stellar ledger confirms the payment.</p></div><div class="duo"><div><svg viewBox="0 0 40 40" id="r5" aria-hidden="true"></svg><span>Approved in Trezo<small>No money has moved</small></span></div><div><svg viewBox="0 0 40 40" id="r6" aria-hidden="true"></svg><span>Paid on Stellar<small>Ledger 6,005,571</small></span></div></div></article>
+ <article class="box"><div><h3>Anyone can check it</h3><p>This 2 of 3 payment ran through Trezo on Testnet. Its recipient, amount and both signatures are public.</p></div><div class="hash">c9100af81066daad1dbde155278a6e7505f2fa486019f421539a0c5c8de9bb7c<br><a href="https://stellar.expert/explorer/testnet/tx/c9100af81066daad1dbde155278a6e7505f2fa486019f421539a0c5c8de9bb7c">Check it on Stellar Expert {{i:arrow-up-right}}</a></div></article></div></div></section>
+
+<section class="s" id="faq"><div class="wrap"><div class="head"><span class="pill"><i></i>Questions</span><h2>Good to know</h2></div><div class="faq">
+ <details open><summary>Does Trezo hold our keys?{{i:plus}}</summary><p>No. Each signer keeps their key in their own wallet. Trezo has no key that can spend.</p></details>
+ <details><summary>What if a signer loses their key?{{i:plus}}</summary><p>With 2 of 3 you can lose one key, and the other two can still act. If too many keys are lost, nobody can recover the funds, including Trezo.</p></details>
+ <details><summary>Can a payment go out twice?{{i:plus}}</summary><p>Every retry sends the same Stellar transaction, so the ledger can accept it only once. We sent 20 execute requests at the same moment on Testnet, and one payment was made.</p></details>
+ <details><summary>What if Trezo goes offline?{{i:plus}}</summary><p>The treasury is an ordinary Stellar account. Your signers can use it with any Stellar tool.</p></details>
+ <details><summary>Is this real money?{{i:plus}}</summary><p>No. Trezo runs on Stellar Testnet, and Testnet assets have no monetary value.</p></details></div></div></section>
+
+<section class="s"><div class="wrap"><div class="final"><h2>Set up your treasury</h2><p>Connect a wallet, add your signers, and choose how many must agree.</p><a class="btn" href="app.html">Get Started {{i:arrow-right}}</a></div></div></section>
+
+<footer><div class="wrap"><div class="fgrid">
+ <div><a class="logo" href="#top">{{mark}}Trezo</a><p>Shared treasuries on Stellar. Payments need enough signatures, every time.</p></div>
+ <div><h4>Product</h4><ul><li><a href="#how">How it works</a></li><li><a href="app.html">Dashboard</a></li><li><a href="#product">Payment board</a></li></ul></div>
+ <div><h4>Security</h4><ul><li><a href="#paid">Approved or paid</a></li><li><a href="#faq">Your keys</a></li><li><a href="https://stellar.expert/explorer/testnet/tx/c9100af81066daad1dbde155278a6e7505f2fa486019f421539a0c5c8de9bb7c">Public payment</a></li></ul></div>
+ <div><h4>Stellar</h4><ul><li><a href="https://developers.stellar.org">Developer docs</a></li><li><a href="https://stellar.expert/explorer/testnet">Testnet explorer</a></li><li><a href="https://www.freighter.app">Freighter wallet</a></li></ul></div>
+ <div><h4>Help</h4><ul><li><a href="#faq">Questions</a></li><li><a href="#top">Back to top</a></li></ul></div>
+ </div><div class="fbot"><span>© 2026 Trezo</span><span class="t"><i></i>Stellar Testnet. Assets have no monetary value.</span></div></div><div class="word" aria-hidden="true">Trezo</div></footer>
+
+<script>
+(() => {
+const $ = (s) => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease = 'cubic-bezier(.22,1,.36,1)';
+/* segmented ring */
+function ring(el, total, filled, color, base, w) {
+ if (!el) return; const C = 2 * Math.PI * 16, gap = total > 1 ? 5.2 : 0, seg = C / total - gap; let h = '';
+ for (let i = 0; i < total; i++) h += `<circle cx="20" cy="20" r="16" fill="none" stroke="${i < filled ? color : base}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${seg} ${C - seg}" stroke-dashoffset="${-(i * (seg + gap)) - gap / 2}" transform="rotate(-90 20 20)" style="transition:stroke .6s"/>`;
+ if (el.childElementCount !== total) el.innerHTML = h; else [...el.children].forEach((c, i) => c.setAttribute('stroke', i < filled ? color : base));
+}
+ring($('#r3'), 3, 2, '#fff', 'rgba(255,255,255,.32)', 3.6); ring($('#r4'), 2, 2, '#ff5c00', '#eee', 4.4); ring($('#r5'), 2, 2, '#ff5c00', '#eee', 5); ring($('#r6'), 2, 2, '#0a8a43', '#eee', 5);
+/* headline */
+if (!calm) {
+ const h = $('#h1'); h.innerHTML = h.innerHTML.split('<br>').map((l) => l.trim().split(' ').map((w) => `<span class="w" aria-hidden="true">${w} </span>`).join('')).join('<br>');
+ h.querySelectorAll('.w').forEach((w, i) => w.animate([{ opacity: 0, filter: 'blur(12px)', transform: 'translateY(22px)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }], { duration: 900, delay: 60 + i * 60, easing: ease, fill: 'backwards' }));
+ document.querySelectorAll('.lead .pill,.lead p,.cta').forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: 260 + i * 120, easing: ease, fill: 'backwards' }));
+ document.querySelectorAll('.card').forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateY(70px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 1100, delay: 380 + i * 90, easing: ease, fill: 'backwards' }));
+ const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.animate([{ opacity: .2, transform: 'translateY(44px)' }, { opacity: 1, transform: 'none' }], { duration: 950, easing: ease }); }), { rootMargin: '0px 0px -4% 0px' });
+ document.querySelectorAll('.head,.step,.stage,.box,details,.final,.fgrid').forEach((e) => io.observe(e));
+ document.querySelectorAll('.card').forEach((c) => {
+  c.addEventListener('pointermove', (e) => { const b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; c.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`; c.querySelectorAll('.in').forEach((n) => n.style.transform = `translate(${x * 10}px,${y * 10}px)`); });
+  c.addEventListener('pointerleave', () => { c.style.transform = ''; c.querySelectorAll('.in').forEach((n) => n.style.transform = ''); });
+ });
+}
+/* card 1: the payment steps */
+const steps = [{ f: 1, t: '1 of 2 approvals', r: '24h left', ok: ['{{i:clock}}', 'Waiting for one more signer', '#8a5a00'], c: '#ff5c00' }, { f: 1, t: '1 of 2 signatures', r: '21h left', ok: ['{{i:pen-line}}', 'Approved, no money has moved', '#b54200'], c: '#ff5c00' }, { f: 2, t: 'Ledger 6,006,102', r: 'Final', ok: ['{{i:check}}', 'Confirmed by Stellar', '#0a8a43'], c: '#0a8a43' }];
+const seg = [...document.querySelectorAll('.seg button')]; let at = 0, timer;
+function step(n) { at = n; const s = steps[n]; $('.seg u').style.transform = `translateX(${n * 100}%)`; seg.forEach((b, i) => b.setAttribute('aria-pressed', i === n)); ring($('#r1'), 2, s.f, s.c, '#d5d2cd', 6); $('#s1').textContent = s.t; $('#s2').textContent = s.r; const ok = $('#ok'); ok.style.color = s.ok[2]; ok.innerHTML = s.ok[0] + s.ok[1]; if (!calm) ok.animate([{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: ease }); }
+step(0); const loop = () => { clearInterval(timer); if (!calm) timer = setInterval(() => step((at + 1) % 3), 2800); }; seg.forEach((b, i) => b.onclick = () => { step(i); loop(); }); loop();
+/* card 2: payments scroll up */
+const pays = [['Domain renewal', '-12.00', '#ff4a1c', '{{i:globe}}'], ['Server hosting', '-120.00', '#1db954', '{{i:server}}'], ['Design retainer', '-45.00', '#c026d3', '{{i:palette}}'], ['Community grant', '-60.00', '#2563eb', '{{i:users}}'], ['Bookkeeping', '-30.00', '#f59e0b', '{{i:book-open}}']];
+const feed = $('#feed'); let k = 0; const rows = [];
+function push(now) { const p = pays[k++ % pays.length], r = document.createElement('div'); r.className = 'r'; r.innerHTML = `<i style="background:${p[2]}">${p[3]}</i><div>${p[0]}<small>Just now</small></div><em>${p[1]}</em>`; r.style.transform = 'translateY(50px)'; r.style.opacity = 0; feed.append(r); rows.unshift(r); if (!now) r.offsetHeight; rows.forEach((x, i) => { x.style.transform = `translateY(${-14 - i * 50}px)`; x.style.opacity = i > 2 ? 0 : 1; }); while (rows.length > 5) rows.pop().remove(); }
+push(1); push(1); push(1); if (!calm) setInterval(push, 2400);
+/* marquee */
+const items = [['Stellar', '{{i:orbit}}'], ['Horizon', '{{i:sunrise}}'], ['Freighter', '{{i:wallet}}'], ['SEP-10', '{{i:key-round}}'], ['Stellar SDK', '{{i:braces}}'], ['Stellar Expert', '{{i:telescope}}'], ['Friendbot', '{{i:bot}}'], ['Postgres', '{{i:database}}']];
+$('#mq').innerHTML = [...items, ...items].map((x) => `<span><i>${x[1]}</i>${x[0]}</span>`).join('');
+})();
+</script>
