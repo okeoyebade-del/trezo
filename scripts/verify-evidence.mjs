@@ -1,0 +1,20 @@
+// Re-checks the recorded evidence against Stellar Testnet. Uses no Trezo code or server.
+import { readFileSync } from "node:fs";
+const p = JSON.parse(readFileSync(new URL("../docs/evidence/demo/proofs.json", import.meta.url), "utf8"));
+const H = "https://horizon-testnet.stellar.org", get = async (path) => { const r = await fetch(H + path); return { status: r.status, body: await r.json() }; };
+const of = (n) => p.proofs.find((x) => x.requirement === n).data;
+let bad = 0;
+const check = (name, ok, note = "") => { if (!ok) bad++; console.log(ok ? "PASS" : "FAIL", name, note); };
+const a = (await get(`/accounts/${p.treasury}`)).body, people = Object.values(p.people);
+check("three signers, weight 1 each", people.every((k) => a.signers.some((s) => s.key === k && s.weight === 1)));
+check("treasury's own key has weight 0", a.signers.find((s) => s.key === p.treasury).weight === 0);
+check("all thresholds are 2", ["low", "med", "high"].every((t) => a.thresholds[`${t}_threshold`] === 2));
+const hash = of(7).hash, t = (await get(`/transactions/${hash}`)).body, op = (await get(`/transactions/${hash}/operations`)).body._embedded.records;
+check("payment succeeded", t.successful, hash);
+check("with two signatures", t.signatures.length === 2);
+check("one operation: the right recipient and amount", op.length === 1 && op[0].to === of(4).recipient && op[0].amount === of(4).amount && op[0].asset_type === "native");
+const pays = (await get(`/accounts/${p.recipient}/payments?limit=200`)).body._embedded.records.filter((r) => r.from === p.treasury);
+check("the recipient was paid exactly once", pays.length === 1);
+const f = of(11).failedOnLedger, ft = (await get(`/transactions/${f.hash}`)).body;
+check("the failing payment is on the ledger as failed", ft.successful === false, f.hash);
+console.log(bad ? `${bad} failed` : "All checks passed"); process.exit(bad ? 1 : 0);
