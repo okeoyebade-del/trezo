@@ -1,0 +1,7 @@
+
+# Trezo (added by its own deployment; it has nothing to do with the sites above)
+usetrezo.xyz {
+	encode zstd gzip
+	header -Server
+	reverse_proxy trezo-gateway:8080
+}

@@ -1,0 +1,12 @@
+# The only Trezo container the server's Caddy can reach. Plain HTTP, private network only.
+{
+	admin off
+	auto_https off
+	persist_config off
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+:8080 {
+	reverse_proxy trezo-web:3000
+}

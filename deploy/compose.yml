@@ -1,0 +1,85 @@
+# Production stack, sharing a server with another project. Nothing is published on the host.
+# Service names are unique on purpose: Docker adds them to DNS on every joined network.
+name: trezo
+x-app: &app
+  image: trezo-api
+  restart: unless-stopped
+  logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  read_only: true
+  tmpfs: [/tmp]
+  mem_limit: 320m
+  cpus: 0.6
+x-env: &env
+  NODE_ENV: production
+  NODE_OPTIONS: --max-old-space-size=192
+  DATABASE_URL: postgres://trezo_app:${APP_DB_PASSWORD:?}@trezo-db:5432/trezo
+  SEP10_SIGNING_SECRET: ${SEP10_SIGNING_SECRET:?}
+  STELLAR_NETWORK_PASSPHRASE: "Test SDF Network ; September 2015"
+  HORIZON_URL: https://horizon-testnet.stellar.org
+  PUBLIC_WEB_ORIGIN: ${PUBLIC_WEB_ORIGIN:?}
+  TRUST_PROXY_HOPS: private
+services:
+  trezo-db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    command: ["postgres", "-c", "shared_buffers=48MB", "-c", "max_connections=60"]
+    environment:
+      POSTGRES_USER: trezo_owner
+      POSTGRES_PASSWORD: ${OWNER_DB_PASSWORD:?}
+      POSTGRES_DB: trezo
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?}
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U trezo_owner -d trezo"], interval: 5s, timeout: 3s, retries: 30 }
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+    mem_limit: 220m
+    cpus: 0.6
+    networks: [data]
+  trezo-migrate:
+    <<: *app
+    restart: "no"
+    command: ["node", "dist/database/migrate.js"]
+    environment: { MIGRATION_DATABASE_URL: "postgres://trezo_owner:${OWNER_DB_PASSWORD:?}@trezo-db:5432/trezo" }
+    depends_on: { trezo-db: { condition: service_healthy } }
+    networks: [data]
+  trezo-api:
+    <<: *app
+    environment: *env
+    depends_on: { trezo-migrate: { condition: service_completed_successfully } }
+    healthcheck: { test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/api/v1/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"], interval: 30s, timeout: 15s, retries: 5, start_period: 60s, start_interval: 5s }
+    networks: [data, app]
+  trezo-worker:
+    <<: *app
+    command: ["node", "dist/worker.js"]
+    environment: *env
+    depends_on: { trezo-migrate: { condition: service_completed_successfully } }
+    networks: [data, app]
+  trezo-web:
+    <<: *app
+    image: trezo-web
+    environment: { NODE_OPTIONS: --max-old-space-size=192 }
+    tmpfs: [/tmp, "/app/apps/web/.next/cache:uid=1000,gid=1000,size=64m"]
+    depends_on: { trezo-api: { condition: service_healthy } }
+    networks: [app]
+  trezo-gateway:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+    volumes: ["./Caddyfile.gateway:/etc/caddy/Caddyfile:ro"]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: [/tmp, /config, /data]
+    mem_limit: 64m
+    logging: { driver: json-file, options: { max-size: 5m, max-file: "2" } }
+    depends_on: [trezo-web]
+    networks: [app, front]
+networks:
+  data: { internal: true }
+  app: {}
+  # The existing Caddy's network. Only the gateway joins it.
+  front: { external: true, name: "${FRONT_NETWORK:?}" }
+volumes:
+  db: {}
