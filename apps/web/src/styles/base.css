@@ -1,0 +1,8 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+[hidden]{display:none!important}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:#111214;color:#fff;border-radius:12px;padding:12px 17px;font:500 15px/1.4 var(--font-geist),system-ui,sans-serif;letter-spacing:-.012em;z-index:60;opacity:0;transform:translateY(14px);transition:.4s cubic-bezier(.22,1,.36,1);pointer-events:none;box-shadow:0 16px 40px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
