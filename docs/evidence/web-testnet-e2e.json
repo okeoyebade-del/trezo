@@ -1,0 +1,163 @@
+{
+  "ranAt": "2026-11-30T23:12:05.632109+00:00",
+  "what": "Web app, API and worker driven by three browsers on live Stellar Testnet, with a stand-in wallet",
+  "payment": "4239091fc1d26b4804c61d98c9c70bc0201028a8a01c333489954fd0b0fc054d",
+  "results": [
+    {
+      "ok": true,
+      "name": "landing renders"
+    },
+    {
+      "ok": true,
+      "name": "signed-out people are sent to login"
+    },
+    {
+      "ok": true,
+      "name": "three people sign in with their own wallets"
+    },
+    {
+      "ok": true,
+      "name": "session cookie is HttpOnly"
+    },
+    {
+      "ok": true,
+      "name": "refuses the sign-in account as the treasury"
+    },
+    {
+      "ok": true,
+      "name": "treasury account funded from the app"
+    },
+    {
+      "ok": true,
+      "name": "signers show as proven"
+    },
+    {
+      "ok": true,
+      "name": "invited signers see their invitation"
+    },
+    {
+      "ok": true,
+      "name": "wrong wallet account is explained"
+    },
+    {
+      "ok": true,
+      "name": "2-of-3 treasury confirmed on Stellar from the UI"
+    },
+    {
+      "ok": true,
+      "name": "Horizon agrees: thresholds 2, master retired"
+    },
+    {
+      "ok": true,
+      "name": "signers get in without being members"
+    },
+    {
+      "ok": true,
+      "name": "bad amount and missing account are refused"
+    },
+    {
+      "ok": true,
+      "name": "purpose is shown as text, not run"
+    },
+    {
+      "ok": true,
+      "name": "approved is not paid"
+    },
+    {
+      "ok": true,
+      "name": "review shows the decoded recipient in full"
+    },
+    {
+      "ok": true,
+      "name": "declining signs nothing"
+    },
+    {
+      "ok": true,
+      "name": "one signature: no execute button"
+    },
+    {
+      "ok": true,
+      "name": "swapped recipient is caught and signing is disabled"
+    },
+    {
+      "ok": true,
+      "name": "payment is paid, confirmed by the ledger"
+    },
+    {
+      "ok": true,
+      "name": "verified on Horizon: amount, recipient, 2 signatures 4239091fc1d26b4804c61d98c9c70bc0201028a8a01c333489954fd0b0fc054d"
+    },
+    {
+      "ok": true,
+      "name": "double click made one payment"
+    },
+    {
+      "ok": true,
+      "name": "card moved to Paid"
+    },
+    {
+      "ok": true,
+      "name": "balance and totals update after the ledger result"
+    },
+    {
+      "ok": true,
+      "name": "a page left open into the next month corrects itself"
+    },
+    {
+      "ok": true,
+      "name": "two rejections stop a proposal"
+    },
+    {
+      "ok": true,
+      "name": "cancelling works"
+    },
+    {
+      "ok": true,
+      "name": "audit screen verifies the chain"
+    },
+    {
+      "ok": true,
+      "name": "audit exports as CSV"
+    },
+    {
+      "ok": true,
+      "name": "unknown proposal link is handled"
+    },
+    {
+      "ok": true,
+      "name": "strangers cannot open the organization"
+    },
+    {
+      "ok": true,
+      "name": "phone width fits: /"
+    },
+    {
+      "ok": true,
+      "name": "phone width fits: /login"
+    },
+    {
+      "ok": true,
+      "name": "phone width fits: /app/org"
+    },
+    {
+      "ok": true,
+      "name": "phone width fits: /app/org/transactions"
+    },
+    {
+      "ok": true,
+      "name": "phone width fits: /app/org/setup?new=1"
+    },
+    {
+      "ok": true,
+      "name": "log out ends the session"
+    },
+    {
+      "ok": true,
+      "name": "strict CSP with a nonce, no inline script"
+    },
+    {
+      "ok": true,
+      "name": "no page errors or CSP violations"
+    }
+  ]
+}
