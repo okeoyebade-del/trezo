@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+coverage/
+*.log
+.DS_Store
+.next/
+.next-*/
+next-env.d.ts
+deploy/.env
+deploy/backups/

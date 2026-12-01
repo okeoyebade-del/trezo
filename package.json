@@ -1,0 +1,22 @@
+{
+  "name": "trezo",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r run build",
+    "test": "pnpm run build && pnpm --filter './packages/*' run test && pnpm --filter @trezo/api run test",
+    "db:up": "docker compose up -d --wait db",
+    "db:migrate": "pnpm --filter @trezo/api run db:migrate",
+    "secrets:scan": "node scripts/scan-secrets.mjs",
+    "api": "pnpm --filter @trezo/api run start",
+    "worker": "pnpm --filter @trezo/api run worker",
+    "test:testnet": "pnpm run build && pnpm --filter @trezo/api run test:testnet",
+    "setup": "node scripts/setup-env.mjs && docker compose up -d --wait db && pnpm --filter './packages/*' --filter @trezo/api run build && pnpm db:migrate",
+    "dev": "node scripts/dev.mjs",
+    "test:ui": "pnpm --filter './packages/*' --filter @trezo/api run build && pnpm --filter @trezo/web run e2e"
+  }
+}
