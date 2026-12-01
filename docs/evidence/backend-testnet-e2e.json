@@ -1,0 +1,258 @@
+{
+  "ranAt": "2026-11-30T15:12:24.734Z",
+  "network": "testnet",
+  "treasury": "GCINB6YLPXCIOYTVA27KGTQRIZFSAH47XFM4JIE4FI6SM4P7XLIKQEAM",
+  "recipient": "GBKICDA5C6MSOTDHW6YBNKTMNF2JDKILY5OQYIOZYE5SU26NBAFSF2M7",
+  "signers": [
+    "GAJW6OTWMMU6FYCRSSX2SO27J7WVVK7OHT2LRHHEKUV62LMZJ66QEKFY",
+    "GC52VQTNH27IMMKZEI4DOHHXBMP2IFFRLNCRVDDJ2SL6PKK2BZLG6LH3",
+    "GAQWJ66D7NH2SOKFKBYNDGW5RYJQGHPZGAP446C2XF37DAB3MHBGQ7RN"
+  ],
+  "results": [
+    {
+      "name": "T-01/02 2-of-3 treasury, confirmed directly on Horizon",
+      "ok": true,
+      "detail": {
+        "account": "GCINB6YLPXCIOYTVA27KGTQRIZFSAH47XFM4JIE4FI6SM4P7XLIKQEAM",
+        "setupHash": "388d61572f87d1a76b33a86c850830c8b4c2a1ba0e612fd8778fcf0984d8726d",
+        "thresholds": {
+          "low": 2,
+          "med": 2,
+          "high": 2
+        }
+      }
+    },
+    {
+      "name": "T-03/04 proposal holds the right facts",
+      "ok": true,
+      "detail": {
+        "id": "01a22d02-b500-737a-8657-929545cccf4c",
+        "reference": "TRZ-0001"
+      }
+    },
+    {
+      "name": "T-05/06 approvals tracked; nothing paid yet",
+      "ok": true,
+      "detail": {
+        "afterOne": 1,
+        "afterTwo": 2
+      }
+    },
+    {
+      "name": "T-09a API refuses one signature",
+      "ok": true,
+      "detail": {
+        "code": "INSUFFICIENT_SIGNATURES",
+        "message": "Not enough valid signatures to meet the threshold on Stellar",
+        "details": {
+          "signed": 1,
+          "threshold": 2
+        }
+      }
+    },
+    {
+      "name": "T-09b Stellar itself refuses one signature",
+      "ok": true,
+      "detail": {
+        "status": "ERROR",
+        "result": {
+          "transaction": "txBadAuth",
+          "operations": []
+        }
+      }
+    },
+    {
+      "name": "T-07 2-of-3 payment succeeded",
+      "ok": true,
+      "detail": {
+        "hash": "c9100af81066daad1dbde155278a6e7505f2fa486019f421539a0c5c8de9bb7c",
+        "ledger": 6005571,
+        "explorer": "https://stellar.expert/explorer/testnet/tx/c9100af81066daad1dbde155278a6e7505f2fa486019f421539a0c5c8de9bb7c"
+      }
+    },
+    {
+      "name": "T-08 verified without Trezo: amount, recipient, 2 signatures, memo",
+      "ok": true,
+      "detail": {
+        "signatures": 2,
+        "memoMatchesProposal": true
+      }
+    },
+    {
+      "name": "T-13 20 simultaneous executes made one payment",
+      "ok": true,
+      "detail": {
+        "calls": 20,
+        "payments": 1,
+        "statuses": [
+          200
+        ]
+      }
+    },
+    {
+      "name": "T-10 rejected proposal is blocked",
+      "ok": true,
+      "detail": {
+        "code": "INVALID_STATE"
+      }
+    },
+    {
+      "name": "T-11 cancelled while fully signed is blocked",
+      "ok": true,
+      "detail": {
+        "code": "INVALID_STATE"
+      }
+    },
+    {
+      "name": "T-12 payment landed and is shown as failed",
+      "ok": true,
+      "detail": {
+        "hash": "e531f939b77023e13c5ea66c7b4f1c082f89cf3ecad1e080f4121fd011347c22",
+        "operations": [
+          "paymentNoDestination"
+        ],
+        "explorer": "https://stellar.expert/explorer/testnet/tx/e531f939b77023e13c5ea66c7b4f1c082f89cf3ecad1e080f4121fd011347c22"
+      }
+    },
+    {
+      "name": "T-12 a failed payment cannot be retried",
+      "ok": true,
+      "detail": {
+        "code": "INVALID_STATE"
+      }
+    },
+    {
+      "name": "T-14 audit history is complete and intact",
+      "ok": true,
+      "detail": {
+        "valid": true,
+        "brokenAtSeq": null,
+        "events": 43,
+        "types": [
+          "envelope.built",
+          "envelope.ready",
+          "envelope.signed_by",
+          "envelope.voided",
+          "execution.blocked",
+          "execution.failed",
+          "execution.submitted",
+          "execution.successful",
+          "member.added",
+          "proposal.approved",
+          "proposal.approved_by",
+          "proposal.cancelled",
+          "proposal.created",
+          "proposal.rejected",
+          "proposal.rejected_by",
+          "treasury.configured",
+          "treasury.created",
+          "treasury.setup_submitted",
+          "treasury.signer_planned"
+        ]
+      }
+    }
+  ],
+  "horizonAccount": {
+    "accountId": "GCINB6YLPXCIOYTVA27KGTQRIZFSAH47XFM4JIE4FI6SM4P7XLIKQEAM",
+    "sequence": "25793696679067649",
+    "sequenceLedger": 6005565,
+    "lastModifiedLedger": 6005565,
+    "thresholds": {
+      "low": 2,
+      "med": 2,
+      "high": 2
+    },
+    "signers": [
+      {
+        "key": "GAJW6OTWMMU6FYCRSSX2SO27J7WVVK7OHT2LRHHEKUV62LMZJ66QEKFY",
+        "type": "ed25519_public_key",
+        "weight": 1
+      },
+      {
+        "key": "GAQWJ66D7NH2SOKFKBYNDGW5RYJQGHPZGAP446C2XF37DAB3MHBGQ7RN",
+        "type": "ed25519_public_key",
+        "weight": 1
+      },
+      {
+        "key": "GC52VQTNH27IMMKZEI4DOHHXBMP2IFFRLNCRVDDJ2SL6PKK2BZLG6LH3",
+        "type": "ed25519_public_key",
+        "weight": 1
+      },
+      {
+        "key": "GCINB6YLPXCIOYTVA27KGTQRIZFSAH47XFM4JIE4FI6SM4P7XLIKQEAM",
+        "type": "ed25519_public_key",
+        "weight": 0
+      }
+    ],
+    "balances": [
+      {
+        "code": "XLM",
+        "issuer": null,
+        "balance": "99999999600",
+        "limit": null,
+        "buyingLiabilities": "0",
+        "sellingLiabilities": "0",
+        "authorized": true
+      }
+    ],
+    "minimumBalance": "25000000",
+    "memoRequired": false
+  },
+  "horizonTransaction": {
+    "memo": "KM+yEcObHC3lb6DfgyvwGDItmthGqjqHm2wJHmJTr20=",
+    "_links": {
+      "self": {
+        "href": "https://horizon-testnet.stellar.org/transactions/c9100af81066daad1dbde155278a6e7505f2fa486019f421539a0c5c8de9bb7c"
+      },
+      "account": {
+        "href": "https://horizon-testnet.stellar.org/accounts/GCINB6YLPXCIOYTVA27KGTQRIZFSAH47XFM4JIE4FI6SM4P7XLIKQEAM"
+      },
+      "ledger": {
+        "href": "https://horizon-testnet.stellar.org/ledgers/6005571"
+      },
+      "operations": {
+        "href": "https://horizon-testnet.stellar.org/transactions/c9100af81066daad1dbde155278a6e7505f2fa486019f421539a0c5c8de9bb7c/operations{?cursor,limit,order}",
+        "templated": true
+      },
+      "effects": {
+        "href": "https://horizon-testnet.stellar.org/transactions/c9100af81066daad1dbde155278a6e7505f2fa486019f421539a0c5c8de9bb7c/effects{?cursor,limit,order}",
+        "templated": true
+      },
+      "precedes": {
+        "href": "https://horizon-testnet.stellar.org/transactions?order=asc&cursor=25793731038818304"
+      },
+      "succeeds": {
+        "href": "https://horizon-testnet.stellar.org/transactions?order=desc&cursor=25793731038818304"
+      },
+      "transaction": {
+        "href": "https://horizon-testnet.stellar.org/transactions/c9100af81066daad1dbde155278a6e7505f2fa486019f421539a0c5c8de9bb7c"
+      }
+    },
+    "id": "c9100af81066daad1dbde155278a6e7505f2fa486019f421539a0c5c8de9bb7c",
+    "paging_token": "25793731038818304",
+    "successful": true,
+    "hash": "c9100af81066daad1dbde155278a6e7505f2fa486019f421539a0c5c8de9bb7c",
+    "ledger": 6005571,
+    "created_at": "2026-11-30T15:11:40Z",
+    "source_account": "GCINB6YLPXCIOYTVA27KGTQRIZFSAH47XFM4JIE4FI6SM4P7XLIKQEAM",
+    "source_account_sequence": "25793696679067650",
+    "fee_account": "GCINB6YLPXCIOYTVA27KGTQRIZFSAH47XFM4JIE4FI6SM4P7XLIKQEAM",
+    "fee_charged": "100",
+    "max_fee": "100000",
+    "operation_count": 1,
+    "envelope_xdr": "AAAAAgAAAACQ0PsLfcSHYnUGvqNOEUZLIB+fuVnEoJwqPSZx/7rQqAABhqAAW6M7AAAAAgAAAAEAAAAAAAAAAAAAAABrDuOdAAAAAyjPshHDmxwt5W+g34Mr8BgyLZrYRqo6h5tsCR5iU69tAAAAAQAAAAAAAAABAAAAAFSBDB0XmSdMZ7ewFqpsaXSRqQvHXQwh2cE7KmvNCAsiAAAAAAAAAAAHc1lAAAAAAAAAAAKZT70CAAAAQAFuM/TSI31Pt00ij245OP5IV0/X18oqSgNCsZ8+ieGDg5/7gvPBDMmzzmQ63LzPIyMvgRQW3bKBQ5vaHARAMgNaDlZvAAAAQMM5xoJRDe3ypOOJ8elGQy1A55yEw4nmOetv26mr1bpcLcu+4NYnN2lOPi3JboqbEsNyD9KeRJEsPX8i8W/Nugo=",
+    "result_xdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAA=",
+    "fee_meta_xdr": "AAAAAgAAAAMAW6M9AAAAAAAAAACQ0PsLfcSHYnUGvqNOEUZLIB+fuVnEoJwqPSZx/7rQqAAAABdIduZwAFujOwAAAAEAAAADAAAAAAAAAAAAAAAAAAICAgAAAAMAAAAAE286dmMp4uBRlK+pO19P7Vqr7jz0uJzkVSvtLZlPvQIAAAABAAAAACFk+8P7T6k5RVBw0ZrdjhMDHfkwH854Wrl38YA7YcJoAAAAAQAAAAC7qsJtPr6GMVkiODcc9wsfpBSxW0UajGnUl+epWg5WbwAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAADAAAAAABboz0AAAAAaw2SDgAAAAAAAAABAFujQwAAAAAAAAAAkND7C33Eh2J1Br6jThFGSyAfn7lZxKCcKj0mcf+60KgAAAAXSHbmDABbozsAAAABAAAAAwAAAAAAAAAAAAAAAAACAgIAAAADAAAAABNvOnZjKeLgUZSvqTtfT+1aq+489Lic5FUr7S2ZT70CAAAAAQAAAAAhZPvD+0+pOUVQcNGa3Y4TAx35MB/OeFq5d/GAO2HCaAAAAAEAAAAAu6rCbT6+hjFZIjg3HPcLH6QUsVtFGoxp1JfnqVoOVm8AAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAwAAAAAAW6M9AAAAAGsNkg4AAAAA",
+    "memo_type": "hash",
+    "signatures": [
+      "AW4z9NIjfU+3TSKPbjk4/khXT9fXyipKA0Kxnz6J4YODn/uC88EMybPOZDrcvM8jIy+BFBbdsoFDm9ocBEAyAw==",
+      "wznGglEN7fKk44nx6UZDLUDnnITDieY562/bqavVulwty77g1ic3aU4+LcluipsSw3IP0p5EkSw9fyLxb826Cg=="
+    ],
+    "preconditions": {
+      "timebounds": {
+        "min_time": "0",
+        "max_time": "1796137885"
+      }
+    }
+  }
+}
