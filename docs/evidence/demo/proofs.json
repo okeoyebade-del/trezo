@@ -1,0 +1,222 @@
+{
+  "recordedAt": "2026-12-01T00:44:56.230Z",
+  "site": "https://usetrezo.xyz",
+  "network": "Stellar Testnet",
+  "wallet": "Stand-in test wallet answering the site's Freighter calls. Keys held outside the browser, never saved.",
+  "organization": "01a22f0a-d6f4-7f0a-aeb1-46d81b4810b2",
+  "treasury": "GANB2TYW72M25FWGBBDCH6R3XSNZA3WCQYFDWY7N3IO2EYQ7KYXEQHBE",
+  "recipient": "GCOHCSA2RMUKBAAV6YYVLG6ZP6HH4ECMBTYPDPXICJJVU5RXX2C77C4A",
+  "people": {
+    "Ada": "GBAADGYUK6FCHLJJCUJQIRZLXHWKEUY52AMIWYSDLAJHHOMQSFMWLUZ4",
+    "Ben": "GARKKOFYNVRSGHCYOWXZKOT5LCHKWE4XYA7TZAMU5IMEF7TPCS4DPV3F",
+    "Chi": "GBI4L4YXXVBWWZ74HLWGHSXCF4PQL45G6YEIZ3ZPVEBH42CTDLTC22AP"
+  },
+  "proofs": [
+    {
+      "requirement": 1,
+      "claim": "Testnet treasury configured with multiple authorized signers",
+      "ok": true,
+      "data": {
+        "account": "GANB2TYW72M25FWGBBDCH6R3XSNZA3WCQYFDWY7N3IO2EYQ7KYXEQHBE",
+        "setupTransaction": "b284d97f3cc26dedd3a9418a5826e6b1730677779149588c6205576ca5bb66ae",
+        "explorer": "https://stellar.expert/explorer/testnet/tx/b284d97f3cc26dedd3a9418a5826e6b1730677779149588c6205576ca5bb66ae",
+        "signers": [
+          {
+            "key": "GARKKOFYNVRSGHCYOWXZKOT5LCHKWE4XYA7TZAMU5IMEF7TPCS4DPV3F",
+            "weight": 1
+          },
+          {
+            "key": "GBAADGYUK6FCHLJJCUJQIRZLXHWKEUY52AMIWYSDLAJHHOMQSFMWLUZ4",
+            "weight": 1
+          },
+          {
+            "key": "GBI4L4YXXVBWWZ74HLWGHSXCF4PQL45G6YEIZ3ZPVEBH42CTDLTC22AP",
+            "weight": 1
+          },
+          {
+            "key": "GANB2TYW72M25FWGBBDCH6R3XSNZA3WCQYFDWY7N3IO2EYQ7KYXEQHBE",
+            "weight": 0
+          }
+        ]
+      }
+    },
+    {
+      "requirement": 2,
+      "claim": "Signature threshold defined and independently inspected on Horizon",
+      "ok": true,
+      "data": {
+        "thresholds": {
+          "low_threshold": 2,
+          "med_threshold": 2,
+          "high_threshold": 2
+        },
+        "horizon": "https://horizon-testnet.stellar.org/accounts/GANB2TYW72M25FWGBBDCH6R3XSNZA3WCQYFDWY7N3IO2EYQ7KYXEQHBE"
+      }
+    },
+    {
+      "requirement": 3,
+      "claim": "An authorized user created a payment proposal",
+      "ok": true,
+      "data": {
+        "id": "01a22f0c-469c-7845-b4d6-f90e0fd5d4b0",
+        "reference": "TRZ-0001",
+        "createdAt": "2026-12-01T00:41:03.388Z"
+      }
+    },
+    {
+      "requirement": 4,
+      "claim": "Proposal holds the correct recipient, asset, amount and purpose",
+      "ok": true,
+      "data": {
+        "recipient": "GCOHCSA2RMUKBAAV6YYVLG6ZP6HH4ECMBTYPDPXICJJVU5RXX2C77C4A",
+        "asset": "XLM",
+        "amount": "12.5000000",
+        "purpose": "Server hosting, Q4"
+      }
+    },
+    {
+      "requirement": 5,
+      "claim": "Authorized signers reviewed and approved",
+      "ok": true,
+      "data": {
+        "approvedBy": [
+          "GBAADGYUK6FCHLJJCUJQIRZLXHWKEUY52AMIWYSDLAJHHOMQSFMWLUZ4",
+          "GARKKOFYNVRSGHCYOWXZKOT5LCHKWE4XYA7TZAMU5IMEF7TPCS4DPV3F"
+        ]
+      }
+    },
+    {
+      "requirement": 6,
+      "claim": "Required and received approvals tracked",
+      "ok": true,
+      "data": {
+        "afterFirst": "1 of 2, 1 needed",
+        "afterSecond": "2 of 2",
+        "moneyMoved": "NO"
+      }
+    },
+    {
+      "requirement": 9,
+      "claim": "A transaction with insufficient signatures cannot execute",
+      "ok": true,
+      "data": {
+        "trezo": "INSUFFICIENT_SIGNATURES",
+        "stellar": {
+          "status": "ERROR",
+          "result": {
+            "transaction": "txBadAuth",
+            "operations": []
+          }
+        },
+        "onLedger": false,
+        "hash": "ef48bb1e1709499c561798beda3351948a12ba4f4c2d25145bb868f8ecf94ebc"
+      }
+    },
+    {
+      "requirement": 7,
+      "claim": "Payment executed after the required signatures",
+      "ok": true,
+      "data": {
+        "hash": "ef48bb1e1709499c561798beda3351948a12ba4f4c2d25145bb868f8ecf94ebc",
+        "ledger": 6012417
+      }
+    },
+    {
+      "requirement": 8,
+      "claim": "Multi-signature payment independently verifiable on Testnet",
+      "ok": true,
+      "data": {
+        "explorer": "https://stellar.expert/explorer/testnet/tx/ef48bb1e1709499c561798beda3351948a12ba4f4c2d25145bb868f8ecf94ebc",
+        "signatures": 2,
+        "to": "GCOHCSA2RMUKBAAV6YYVLG6ZP6HH4ECMBTYPDPXICJJVU5RXX2C77C4A",
+        "amount": "12.5000000",
+        "memoMatchesProposal": true
+      }
+    },
+    {
+      "requirement": 12,
+      "claim": "Repeated execution requests made one payment",
+      "ok": true,
+      "data": {
+        "requests": 21,
+        "responses": {
+          "200": 20
+        },
+        "ledgerPayments": 1
+      }
+    },
+    {
+      "requirement": 10,
+      "claim": "Rejected and cancelled proposals cannot proceed",
+      "ok": true,
+      "data": {
+        "rejected": [
+          "INVALID_STATE",
+          "INVALID_STATE"
+        ],
+        "cancelledWhileFullySigned": "INVALID_STATE",
+        "onLedger": false
+      }
+    },
+    {
+      "requirement": 11,
+      "claim": "Invalid transactions handled",
+      "ok": true,
+      "data": {
+        "refusedBeforeSending": [
+          "more than 7 decimals",
+          "recipient does not exist"
+        ],
+        "failedOnLedger": {
+          "hash": "1e482b676852b567a40d9ddcabb976108eb752c500a30684c055f584ddfff1c4",
+          "ledger": 6012442,
+          "operations": [
+            "paymentNoDestination"
+          ],
+          "explorer": "https://stellar.expert/explorer/testnet/tx/1e482b676852b567a40d9ddcabb976108eb752c500a30684c055f584ddfff1c4"
+        },
+        "retry": "INVALID_STATE"
+      }
+    },
+    {
+      "requirement": 13,
+      "claim": "Dashboard records creation, approvals, rejections, submission and outcomes",
+      "ok": true,
+      "data": {
+        "events": 43,
+        "chainValid": true,
+        "types": [
+          "envelope.built",
+          "envelope.ready",
+          "envelope.signed_by",
+          "envelope.voided",
+          "execution.blocked",
+          "execution.failed",
+          "execution.submitted",
+          "execution.successful",
+          "member.added",
+          "proposal.approved",
+          "proposal.approved_by",
+          "proposal.cancelled",
+          "proposal.created",
+          "proposal.rejected",
+          "proposal.rejected_by",
+          "treasury.configured",
+          "treasury.created",
+          "treasury.setup_submitted",
+          "treasury.signer_planned"
+        ]
+      }
+    },
+    {
+      "requirement": 14,
+      "claim": "Complete workflow demonstrated on the running system",
+      "ok": true,
+      "data": {
+        "site": "https://usetrezo.xyz",
+        "from": "treasury setup",
+        "to": "ledger verification"
+      }
+    }
+  ]
+}

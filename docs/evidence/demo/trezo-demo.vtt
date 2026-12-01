@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.509
+Trezo: full workflow demonstration
+
+00:00:07.509 --> 00:00:19.268
+The public site
+
+00:00:19.268 --> 00:00:27.607
+Ada: Ada signs in by proving control of their key
+
+00:00:27.607 --> 00:00:33.075
+Ben: Ben signs in from a different browser with a different key
+
+00:00:33.075 --> 00:00:38.347
+Chi: Chi signs in from a different browser with a different key
+
+00:00:38.347 --> 00:00:38.347
+Ada: Ada creates the organization
+
+00:00:38.347 --> 00:00:49.016
+Ada: A new, dedicated Testnet account becomes the treasury
+
+00:00:49.016 --> 00:01:03.863
+Ada: Three signers are registered, each with a title and weight
+
+00:01:03.863 --> 00:01:06.489
+Ada: The threshold: any 2 of 3 must sign
+
+00:01:06.489 --> 00:01:24.349
+Ada: One transaction adds the signers and retires the treasury's own key
+
+00:01:24.349 --> 00:01:29.246
+Ada: Stellar confirmed the treasury
+
+00:01:29.246 --> 00:01:32.656
+Ada: Signers and thresholds, read from Stellar
+
+00:01:32.656 --> 00:01:40.162
+Stellar's own record of the account: 2 of 3, own key retired
+
+00:01:40.162 --> 00:01:48.248
+Ada: Invalid payments are refused: too many decimals
+
+00:01:48.248 --> 00:01:55.281
+Ada: And a recipient account that does not exist
+
+00:01:55.281 --> 00:02:08.713
+Ada: A valid proposal: recipient, asset, amount and purpose
+
+00:02:08.713 --> 00:02:12.448
+Ada: Ada approves: 1 of 2, one more needed
+
+00:02:12.448 --> 00:02:18.440
+Ben: Ben reviews the details, then approves
+
+00:02:18.440 --> 00:02:21.790
+Ben: Approved is not paid. No money has moved.
+
+00:02:21.790 --> 00:02:32.384
+Ben: Ben starts signing. The browser decodes the exact transaction.
+
+00:02:32.384 --> 00:02:35.735
+Ben: 1 of 2 signatures. There is no way to execute yet.
+
+00:02:35.735 --> 00:02:43.216
+Trezo refuses, and Stellar refuses
+
+00:02:43.216 --> 00:02:56.302
+Ada: Ada checks and adds the second signature
+
+00:02:56.302 --> 00:03:10.718
+Ada: Ada executes, while 20 more execute requests hit Trezo at the same time
+
+00:03:10.718 --> 00:03:16.543
+Ada: Paid: confirmed by the Stellar ledger
+
+00:03:16.543 --> 00:03:24.049
+Two signatures, the right recipient and amount, paid exactly once
+
+00:03:24.049 --> 00:03:30.251
+The same payment on the public Stellar explorer
+
+00:03:30.251 --> 00:03:38.071
+Ada: A second proposal, to be rejected
+
+00:03:38.071 --> 00:03:48.581
+Ben: Ben rejects it
+
+00:03:48.581 --> 00:03:57.769
+Chi: Chi rejects it
+
+00:03:57.769 --> 00:04:07.680
+Ada: A third proposal, cancelled after it was fully signed
+
+00:04:07.680 --> 00:04:16.727
+Ada: Fully signed and ready, but Ada cancels it
+
+00:04:16.727 --> 00:04:24.244
+Every attempt to continue is refused
+
+00:04:24.244 --> 00:04:32.083
+Ada: This recipient closed its account at the last moment: Stellar failed the payment
+
+00:04:32.083 --> 00:04:37.941
+Ada: Transactions: hashes, ledgers, results and explorer links
+
+00:04:37.941 --> 00:04:48.437
+Ada: Audit history: every step, with the record verified as unbroken
+
+00:04:48.437 --> 00:04:52.806
+Ada: The board at the end
+
+00:04:52.806 --> 00:04:59.777
+Stellar Testnet. No monetary value.
